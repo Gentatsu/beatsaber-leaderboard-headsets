@@ -1,0 +1,2 @@
+model,group,wald,df,p,max_abs_lead,lead_exceeds_sesoi,point_identified
+accuracy,Q2>Q3,4.61910686443248,3,0.201909112596811,0.554871001728841,TRUE,FALSE

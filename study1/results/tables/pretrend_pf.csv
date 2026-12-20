@@ -1,0 +1,2 @@
+model,group,wald,df,p,max_abs_lead,lead_exceeds_sesoi,point_identified
+pass/fail,Q2>Q3,3.1704760564597,3,0.366080565855279,0.437198147346407,TRUE,FALSE

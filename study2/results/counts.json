@@ -1,0 +1,17 @@
+{
+ "eligible_switchers": 40,
+ "tally": {
+  "< 20 eligible scores on a side": 571,
+  "> 10% of pages failed": 1,
+  "> 5 scores without a headset name between the two headsets": 7,
+  "fewer than 40 scores": 14780,
+  "known from Study 1": 501,
+  "labelled log starts < 12 weeks before the switch": 87,
+  "no Quest 2 to Quest 3 switch": 120589,
+  "placebo: eligible": 1043,
+  "placebo: same plays as a Study 1 player": 144,
+  "switch: 20-53 eligible scores on a side (robustness only)": 88,
+  "switch: eligible": 40,
+  "switch: same plays as a Study 1 player": 36
+ }
+}

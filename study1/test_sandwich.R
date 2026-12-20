@@ -1,0 +1,20 @@
+# Check cr_vcov against lme4's model-based vcov and clubSandwich CR1 on nlme. `Rscript test_sandwich.R`
+suppressMessages({library(lme4); library(nlme); library(clubSandwich)})
+src <- readLines("analysis.R")
+eval(parse(text = src[grep("^rs <- function", src):(grep("^robust_vcov <- function", src) - 1)]))
+set.seed(1)
+np <- 60; n <- 80
+d <- data.frame(g = rep(1:np, each = n), x = rnorm(np * n), z = runif(np * n))
+u <- rnorm(np); v <- rnorm(np, 0, 0.5)
+d$y <- 1 + 0.5 * d$x + u[d$g] + v[d$g] * d$z + rnorm(nrow(d), 0, 1 + d$z) # heteroskedastic
+fit <- lmer(y ~ x + z + (1 + z | g), d, REML = TRUE)
+X <- getME(fit, "X"); e <- d$y - drop(X %*% fixef(fit)); w <- rep(1 / sigma(fit)^2, nrow(d))
+G <- as.matrix(VarCorr(fit)$g)
+mb <- cr_vcov(X, e, w, cbind(1, d$z), G, d$g, model_based = TRUE)
+stopifnot(max(abs(mb - as.matrix(vcov(fit)))) / max(abs(vcov(fit))) < 1e-3)
+cr <- cr_vcov(X, e, w, cbind(1, d$z), G, d$g)
+lfit <- lme(y ~ x + z, random = ~ 1 + z | g, data = d, method = "REML")
+cs <- as.matrix(vcovCR(lfit, type = "CR1", cluster = d$g))
+print(round(rbind(ours = sqrt(diag(cr)), clubSandwich = sqrt(diag(cs))), 4))
+stopifnot(max(abs(sqrt(diag(cr)) / sqrt(diag(cs)) - 1)) < 0.02)
+cat("sandwich ok\n")

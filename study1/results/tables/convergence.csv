@@ -1,0 +1,18 @@
+model,n,players,singular,converged,messages
+primary LMM accuracy,58392,82,FALSE,TRUE,""
+pre-trend LMM accuracy (ref -3),58392,82,FALSE,TRUE,""
+primary GLMM pass/fail,92663,82,FALSE,TRUE,""
+pre-trend GLMM pass/fail (ref -3),92663,82,FALSE,TRUE,""
+sensitivity GLMM late restarts/quits = fail,112082,82,FALSE,TRUE,""
+(b) ML log,58392,82,FALSE,TRUE,""
+(b) ML power,58392,82,FALSE,TRUE,""
+(b) ML exponential,58392,82,FALSE,TRUE,""
+(c) LMM map RE,58392,82,FALSE,TRUE,""
+(e) window w4 accuracy,58392,82,FALSE,TRUE,""
+(e) window w4 pass/fail,92663,82,FALSE,TRUE,""
+(e) window w12 accuracy,58392,82,FALSE,TRUE,""
+(e) window w12 pass/fail,92663,82,FALSE,TRUE,""
+"(f) all switches stacked, accuracy",61487,82,FALSE,TRUE,""
+"(f) all switches stacked, pass/fail",96166,82,FALSE,TRUE,""
+(g) LMM by platform,58392,82,FALSE,TRUE,""
+PB arm,,,,FALSE,ERROR: only 6 PB-arm switch events; not estimable
