@@ -31,6 +31,39 @@ Checks without network: `python3 test_study2.py`, `python3 test_pairs.py`.
 
 Census: `census.py scoresaber.sqlite census.csv`. Sample size: `cd samplesize && python3 samplesize.py`. Replays: `pick_events.py`, `fetch.py`, `noise.py DIR > noise.csv`, `analyse.py manifest.csv noise.csv` (`noise.py selftest` checks the metric). Figures: `cd figures && python3 joint_figs.py`.
 
+## Where each result in the paper comes from
+
+Paths are relative to this folder. Some outputs are printed rather than saved, so each row names the command that prints them.
+
+| Paper item | Script and command | Output file |
+|---|---|---|
+| Fig. 1 (`fig:es`), event studies | `cd figures && python3 joint_figs.py` (writes `figures/event_study_joint.pdf`; copy to the paper's `figs/`) | Reads `study1/results/tables/delta_acc.csv` (group `Q2>Q3`) and `study2/results/results.json` (`event_study`) |
+| Table `tab:bias` | `study2/bias.py` simulations, then `python3 study2/summarise.py FILE...` (bias, coverage) and `python3 study2/lmm_summary.py` (scores surviving; it reads `bias.*.1.csv` from `~/beatsaber/study2/`, so copy the shipped files there) | `study2/results/bias_sims/`: random switch date `bias.sim.0.1.csv`; good form `bias.sim.1.1.csv`; replaying old maps `bias.sim.3.1.csv`; more overwriting later `bias.sim.4.1.csv`; extreme overwriting `bias.sim.2.1.csv`. All values match, including the surviving shares (48, 48, 44, 38, 10%) |
+| Table `tab:s2funnel` | `python3 study2/eligible.py OUT_DIR` (after `download.py`, `relist.py` and `batches.sh`) | `study2/results/counts.json` (all rows match). Frame sizes: 37,082 active and 100,805 inactive are the `players` table rows in `scoresaber.sqlite`, and are printed by `relist.py` and `batches.sh` (logged as `run/relist.log`, `run/batches.log`) |
+| Table `tab:dev` | Documentation only; no script produces it | None |
+| Table `tab:s2rob` | `python3 study2/analyse.py OUT_DIR` (blinded), then `BLIND=0 python3 study2/analyse.py OUT_DIR` | `study2/results/results.json` (`H1`, `placebo`, `robustness`); `results.blind.json` is the blinded run |
+| Table `tab:n` | `cd samplesize && python3 samplesize.py` | Printed to the terminal (no file); reads `study2/results/results.json` (`H1`). All twelve values reproduce |
+| Figure `fig:census` | `cd figures && python3 joint_figs.py` (writes `figures/census.pdf`) | Reads `census/census.csv`, made by `python3 census/census.py scoresaber.sqlite census.csv` |
+| Table `tab:s1sample` | `study1/run_prereg.sh` (`prep.py`) with `BLIND=0` | `study1/results/exclusions.csv`, `study1/results/pairs.csv`. The 17,936 active players, 683 public logs and 456 candidates are printed by `study1/screen.py screen.sqlite` (last line of its `screen.log`) |
+| Table `tab:s1rob` | `study1/run_prereg.sh` (`analysis.R`) | `study1/results/tables/robustness.csv`; primary pass/fail and late-quit rows from `theta_pf.csv`, `theta_pf_sens.csv` |
+
+Key in-text numbers (Study 1 files are in `study1/results/tables/`, Study 2 files in `study2/results/`):
+
+| Number | Script and command | Output file |
+|---|---|---|
+| Study 1 theta 0.05 (SE 0.49, p 0.92, TOST 0.34, 90% CI -0.76 to 0.86) | `study1/run_prereg.sh` (`analysis.R`) | `hypotheses.csv` (H1 row), `theta_acc.csv` |
+| Study 1 pre-trend (chi2 4.62, p 0.20, largest lead 0.55) and bounds (-8.06 to 8.12) | same | `pretrend_acc.csv`, `honest_acc.csv` (manual RM row). The three leads (0.55, -0.53, -0.35): `delta_acc_ref3.csv` (bins -6, -5, -4) |
+| Study 1 robustness range (-0.31 to 0.72); fixed effects -0.01 (SE 0.78) | same | `robustness.csv` |
+| Study 1 pass/fail (OR 2.79, CI 1.23 to 6.30, p 0.014; lead 0.44; late-quit OR 1.24, p 0.46) | same | `theta_pf.csv`, `pretrend_pf.csv`, `theta_pf_sens.csv` |
+| Study 1 outcome shares (fails 19.0% to 8.4%, quits 33.4% to 41.7%, restarts 20.3% to 25.0%, clears 27.3% and 24.9%) | `study1/prep.py` | `bin_counts.csv` in the `prep.py` output folder (not shipped here). Sum `n` for pair `Q2>Q3`, `first` = 1, bins -6 to -3 against +2 to +5, by `endType` (1 clear, 2 fail, 3 restart, 4 quit). All values reproduce |
+| Study 1 sample (58,392 clears, 82 players, mean 90.4%, SD 7.3) | `study1/run_prereg.sh` | `convergence.csv` (n, players). Mean and SD are not printed by any script: take `acc` over rows of `analysis.csv.gz` (`prep.py` output) with `first` = 1 and `end` = 1, which gives 58,392 rows, mean 90.41, SD 7.29 |
+| Study 2 H1 -0.73 pp (SE 0.80), p 0.36, widened CIs, 9,395 scores, 2,885 dropped | `analyse.py` as above | `results.json` (`H1`, `scores_without_maximum`). The p value is the two-sided normal p from estimate/SE in `results.json` |
+| Study 2 pre-trend (leads -0.94, -0.77, -0.24; chi2 3.22, p 0.36) | same | `results.json` (`pretrend`) |
+| Study 2 placebo -0.36 (SE 0.22, n 1,043) | same | `results.json` (`placebo`). The CI (-0.79 to 0.07) is the estimate plus or minus 1.96 SE |
+| Replay noise check (43 switchers, head -0.01 mm, CI -0.06 to 0.04) | `replays/pick_events.py`, `fetch.py`, `noise.py DIR > noise.csv`, then `python3 replays/analyse.py manifest.csv noise.csv` | Printed by `analyse.py` (row `b10_20_head`: median -0.014, CI -0.060 to 0.037, n = 43); no results file is saved. The bootstrap is seeded, so it reproduces |
+| Census shares (Dec 2023: 39/23/12%; Dec 2026: 27/11/29%; Quest 3S 7%; Steam Frame 8%) | `census/census.py` | `census/census.csv` (`players_main`); all match. Players per month: January 2024 to November 2026 range 10,050 to 13,177; December 2023 has 7,537 |
+| Shortfall diagnostics: 21% of scores on rated maps and 161 players with 142 a side | `study2/funnel.py` (run in the Study 2 folder) | Printed only; no log saved. About 174 switchers on all maps: `study2/count_allmaps.py OUT_DIR ...` writes `counts.json` (`eligible_switchers`: 174). SE 0.58 and 0.98, 174 and 38 players, mean estimates -0.18 and -0.22: printed by `study2/allmaps_sim.py run REPS` (log `run/allmaps_sim.log`). Power 34% and 15% is not printed: it is Phi((1 - 0.1)/SE - 1.96) for SE 0.58 and 0.98 |
+
 ## Registered files
 
 All files in the Study 2 registration are included unchanged. Their SHA-256 in this package and in the registration are identical:
