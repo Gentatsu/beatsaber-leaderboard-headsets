@@ -1,0 +1,14 @@
+{
+  "title": "Code for: Can Public Leaderboards Answer Hardware Questions? Two Within-Player Studies of Headset Switching in Beat Saber",
+  "upload_type": "software",
+  "description": "Analysis and collection code for two within-player studies of headset switching in Beat Saber, using public leaderboard data. Score-level data are not included.",
+  "creators": [
+    {
+      "name": "Bhandari, Naval",
+      "orcid": "0000-0001-5943-4434",
+      "affiliation": "Independent researcher, United Kingdom"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["virtual reality", "head-mounted displays", "Beat Saber", "leaderboards", "within-player design"]
+}
