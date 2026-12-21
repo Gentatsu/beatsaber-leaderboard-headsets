@@ -64,6 +64,10 @@ Key in-text numbers (Study 1 files are in `study1/results/tables/`, Study 2 file
 | Census shares (Dec 2023: 39/23/12%; Dec 2026: 27/11/29%; Quest 3S 7%; Steam Frame 8%) | `census/census.py` | `census/census.csv` (`players_main`); all match. Players per month: January 2024 to November 2026 range 10,050 to 13,177; December 2023 has 7,537 |
 | Shortfall diagnostics: 21% of scores on rated maps and 161 players with 142 a side | `study2/funnel.py` (run in the Study 2 folder) | Printed only; no log saved. About 174 switchers on all maps: `study2/count_allmaps.py OUT_DIR ...` writes `counts.json` (`eligible_switchers`: 174). SE 0.58 and 0.98, 174 and 38 players, mean estimates -0.18 and -0.22: printed by `study2/allmaps_sim.py run REPS` (log `run/allmaps_sim.log`). Power 34% and 15% is not printed: it is Phi((1 - 0.1)/SE - 1.96) for SE 0.58 and 0.98 |
 
+## Checking the code without the real data
+
+Score-level data are not shared. `cd study2 && python3 test_study2.py` runs download, eligibility and the blinded and unblinded analysis on a synthetic ScoreSaber with a known 2 pp effect. `python3 study2/test_pairs.py`, `python3 study2/bias.py selftest` and `python3 study1/test_prep.py` check the other steps; `study1/sim_attempts.py` makes synthetic Study 1 attempt logs. The `code` folder is a link to `study1`, which the registered Study 2 scripts expect.
+
 ## Registered files
 
 All files in the Study 2 registration are included unchanged. Their SHA-256 in this package and in the registration are identical:
